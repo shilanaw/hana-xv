@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For All Your 15th Scenes — Hana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #181442;
+      --bg-mid: #32266e;
+      --bg-bot: #4b388a;
+      --card-bg: rgba(24, 19, 64, 0.72);
+      --gold-light: #fff6cf;
+      --gold: #f8d46a;
+      --gold-deep: #db9d28;
+      --text: #f7f4ff;
+      --muted: #cfc7ea;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100svh;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--text);
+      background: linear-gradient(175deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 40px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    canvas#stars {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .badge {
+      align-self: center;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(248, 212, 106, 0.12);
+      border: 1px solid rgba(248, 212, 106, 0.4);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 12px 8px 4px;
+    }
+
+    .num-xv {
+      font-family: 'DynaPuff', cursive, sans-serif;
+      font-size: 64px;
+      line-height: 1;
+      background: linear-gradient(180deg, #ffe885 0%, #f7bc3a 55%, #df8e1a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 14px rgba(15, 10, 48, 0.65));
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'DynaPuff', cursive, sans-serif;
+      font-size: 26px;
+      line-height: 1.25;
+      color: var(--gold-light);
+      text-shadow: 0 2px 12px rgba(16, 12, 46, 0.6);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid rgba(248, 212, 106, 0.32);
+      border-radius: 22px;
+      padding: 24px 22px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 18px 42px rgba(10, 7, 34, 0.45);
+    }
+
+    .letter p {
+      font-size: 15px;
+      line-height: 1.75;
+      color: #f3effc;
+      margin-bottom: 14px;
+    }
+
+    .letter p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .signature {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(248, 212, 106, 0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .clues-btn {
+      width: 100%;
+      background: rgba(248, 212, 106, 0.14);
+      border: 1px solid rgba(248, 212, 106, 0.42);
+      color: var(--gold-light);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 13px 16px;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .clues-btn:hover { background: rgba(248, 212, 106, 0.22); }
+    .clues-btn:active { transform: scale(0.99); }
+
+    .clues {
+      display: none;
+      margin-top: 12px;
+      gap: 10px;
+      flex-direction: column;
+    }
+
+    .clues.open { display: flex; }
+
+    .clue-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 13px;
+    }
+
+    .clue-key {
+      color: var(--gold);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .clue-val {
+      color: var(--muted);
+      text-align: right;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: rgba(207, 199, 234, 0.65);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stars"></canvas>
+
+  <main class="wrap">
+    <div class="badge">20 · 12 · 2026</div>
+
+    <section class="hero">
+      <div class="num-xv">XV</div>
+      <!-- ========================================================= -->
+      <!-- EDIT JUDUL & NAMA DI SINI                                 -->
+      <!-- ========================================================= -->
+      <h1>Happy 15th Birthday, Hana</h1>
+      <p class="subtitle">Raihana Ashila Rahmah · For all your 15th scenes.</p>
+    </section>
+
+    <section class="card letter">
+      <!-- ========================================================= -->
+      <!-- EDIT ISI SURAT / UCAPAN ULANG TAHUN DI SINI KAPAN SAJA    -->
+      <!-- ========================================================= -->
+      <p>
+        Selamat ulang tahun yang ke-15, Hana.
+      </p>
+      <p>
+        Semoga di usia yang baru ini, setiap langkahmu selalu ringan, dikelilingi
+        hal-hal baik, dan dipenuhi banyak momen kecil yang layak diingat.
+      </p>
+      <p>
+        Kamera kecil di dalam kotak ini semoga bisa ikut menyimpan setiap cerita
+        dan pemandangan terbaik di babak ke-15 kamu.
+      </p>
+
+      <div class="signature">
+        <!-- EDIT NAMA PENGIRIM DI BAWAH INI -->
+        <span>With warm wishes</span>
+        <span>20.12.2026</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <button class="clues-btn" id="toggleClues" type="button">
+        Lihat arti kode rahasia di kotak kado ✦
+      </button>
+      <div class="clues" id="cluesList">
+        <div class="clue-row">
+          <span class="clue-key">XV</span>
+          <span class="clue-val">Angka Romawi untuk usia 15</span>
+        </div>
+        <div class="clue-row">
+          <span class="clue-key">● ○ ● ○ ○</span>
+          <span class="clue-val">Biner 20 / 12 / 11 (tanggal lahirmu)</span>
+        </div>
+        <div class="clue-row">
+          <span class="clue-key">2011 — 2026</span>
+          <span class="clue-val">15 tahun cerita yang sudah berjalan</span>
+        </div>
+        <div class="clue-row">
+          <span class="clue-key">Barcode Bawah</span>
+          <span class="clue-val">Coba scan juga bagian bawah kotaknya</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>For all your 15th scenes.</footer>
+  </main>
+
+  <script>
+    // Toggle secret clues
+    const btn = document.getElementById('toggleClues');
+    const list = document.getElementById('cluesList');
+    btn.addEventListener('click', () => {
+      const open = list.classList.toggle('open');
+      btn.textContent = open
+        ? 'Tutup kode rahasia ✦'
+        : 'Lihat arti kode rahasia di kotak kado ✦';
+    });
+
+    // Lightweight twinkling starfield
+    const canvas = document.getElementById('stars');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      stars = Array.from({ length: 65 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.6 + 0.4,
+        phase: Math.random() * Math.PI * 2,
+        speed: Math.random() * 0.015 + 0.006,
+      }));
+    }
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const s of stars) {
+        s.phase += s.speed;
+        const alpha = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(s.phase));
+        ctx.fillStyle = `rgba(255, 245, 200, ${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+    draw();
+  </script>
+</body>
+</html>
