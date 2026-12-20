@@ -326,67 +326,6 @@
       font-weight: 800;
       color: var(--ink-soft);
     }
-
-    /* Interactive box-clues drawer */
-    .clue-toggle {
-      width: 100%;
-      background: #fff8e7;
-      border: 2px solid #ebd09b;
-      color: var(--ink);
-      font-family: 'DynaPuff', cursive, sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 12px 16px;
-      border-radius: 14px;
-      cursor: pointer;
-      box-shadow: 0 5px 0 rgba(74, 53, 38, 0.14);
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-
-    .clue-toggle:active {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 rgba(74, 53, 38, 0.14);
-    }
-
-    .clue-panel {
-      display: none;
-      margin-top: 10px;
-      background: var(--cream);
-      border: 2px solid #ecd8be;
-      border-radius: 14px;
-      padding: 14px 16px;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .clue-panel.open { display: flex; }
-
-    .clue-item {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      padding-bottom: 8px;
-      border-bottom: 1px dashed #ead8c0;
-    }
-
-    .clue-item:last-child {
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-
-    .clue-k { color: var(--gold-bot); white-space: nowrap; }
-    .clue-v { color: var(--ink-soft); text-align: right; }
-
-    .foot-caption {
-      text-align: center;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: rgba(255, 250, 240, 0.85);
-      text-transform: uppercase;
-    }
   </style>
 </head>
 <body>
@@ -519,44 +458,11 @@
             <span>XV</span>
           </div>
         </article>
-
-        <div>
-          <button class="clue-toggle" id="clueBtn" type="button">
-            Buka arti kode di kotak kado
-          </button>
-          <div class="clue-panel" id="cluePanel">
-            <div class="clue-item">
-              <span class="clue-k">XV</span>
-              <span class="clue-v">Usia 15 (Romawi)</span>
-            </div>
-            <div class="clue-item">
-              <span class="clue-k">● ○ ● ○ ○</span>
-              <span class="clue-v">Biner 20 / 12 / 11 (tanggal lahir)</span>
-            </div>
-            <div class="clue-item">
-              <span class="clue-k">2011 — 2026</span>
-              <span class="clue-v">15 tahun perjalananmu</span>
-            </div>
-            <div class="clue-item">
-              <span class="clue-k">Barcode Bawah</span>
-              <span class="clue-v">Scan bagian bawah kotaknya juga</span>
-            </div>
-          </div>
-        </div>
-
-        <p class="foot-caption">20 · 12 · 2026 — Chapter XV</p>
       </div>
     </section>
   </div>
 
   <script>
-    const btn = document.getElementById('clueBtn');
-    const panel = document.getElementById('cluePanel');
-    btn.addEventListener('click', () => {
-      const open = panel.classList.toggle('open');
-      btn.textContent = open ? 'Tutup kode kotak kado' : 'Buka arti kode di kotak kado';
-    });
-
     // Soft floating golden sparkles & dust motes across the pastel sky
     const canvas = document.getElementById('motes');
     const ctx = canvas.getContext('2d');
