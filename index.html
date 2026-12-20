@@ -115,60 +115,11 @@
       overflow-x: hidden;
     }
 
-    /* Poster-style micro top bar */
-    .topbar {
-      width: 100%;
-      max-width: 520px;
-      margin: 0 auto;
-      padding: 16px 18px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: #8c7b6f;
-    }
-
-    .top-left {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .mini-bars {
-      display: flex;
-      align-items: center;
-      gap: 1.5px;
-      height: 14px;
-    }
-
-    .mini-bars span {
-      display: block;
-      height: 100%;
-      background: #9f8f82;
-      border-radius: 1px;
-    }
-
-    .top-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      text-align: right;
-      line-height: 1.25;
-    }
-
-    .top-right .sep {
-      width: 1px;
-      height: 18px;
-      background: rgba(140, 123, 111, 0.45);
-    }
-
     /* Hanging animated chandelier */
     .chandelier-wrap {
       display: flex;
       justify-content: center;
-      margin-top: -12px;
+      margin-top: 0;
       transform-origin: top center;
       animation: sway 5.8s ease-in-out infinite;
     }
@@ -344,23 +295,6 @@
   </svg>
 
   <div class="stage">
-    <!-- Top poster bar -->
-    <header class="topbar">
-      <div class="top-left">
-        <div class="mini-bars" aria-hidden="true">
-          <span style="width:2px"></span><span style="width:1px"></span><span style="width:3px"></span>
-          <span style="width:1px"></span><span style="width:2px"></span><span style="width:1px"></span>
-          <span style="width:2px"></span><span style="width:3px"></span><span style="width:1px"></span>
-        </div>
-        <span>♥</span>
-      </div>
-      <div class="top-right">
-        <div>© XV<br/>HANA</div>
-        <div class="sep"></div>
-        <div>20 · 12 · 2026<br/>CHAPTER 15</div>
-      </div>
-    </header>
-
     <!-- Hanging golden chandelier -->
     <div class="chandelier-wrap" aria-hidden="true">
       <svg width="300" height="240" viewBox="0 0 210 168" fill="none">
